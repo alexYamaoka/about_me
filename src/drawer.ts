@@ -77,6 +77,90 @@ function fillProjects(panel: HTMLElement) {
   }
 }
 
+const DESKTOP_DRAWER = '(min-width: 641px)';
+
+/** Drag the left edge. Width is kept for the rest of the session, including tab changes. */
+function mountResize(dialog: HTMLElement) {
+  const handle = el('div', 'drawer-resize');
+  handle.setAttribute('role', 'separator');
+  handle.setAttribute('aria-orientation', 'vertical');
+  handle.setAttribute('aria-label', 'Resize panel');
+  handle.tabIndex = -1;
+  dialog.prepend(handle);
+
+  const desktop = window.matchMedia(DESKTOP_DRAWER);
+  let chosen: number | null = null;
+  let dragging = false;
+  let startX = 0;
+  let startW = 0;
+
+  const limits = () => {
+    const max = Math.round(window.innerWidth * 0.92);
+    const min = Math.min(340, max);
+    return { min, max };
+  };
+
+  const publish = (width: number) => {
+    const { min, max } = limits();
+    handle.setAttribute('aria-valuemin', String(min));
+    handle.setAttribute('aria-valuemax', String(max));
+    handle.setAttribute('aria-valuenow', String(width));
+  };
+
+  const apply = () => {
+    if (!desktop.matches) {
+      dialog.style.width = '';
+      handle.setAttribute('aria-hidden', 'true');
+      return;
+    }
+    handle.removeAttribute('aria-hidden');
+    if (chosen == null) {
+      dialog.style.width = '';
+      publish(Math.round(dialog.getBoundingClientRect().width));
+      return;
+    }
+    const { min, max } = limits();
+    const width = Math.max(min, Math.min(max, chosen));
+    chosen = width;
+    dialog.style.width = `${width}px`;
+    publish(width);
+  };
+
+  const endDrag = (event: PointerEvent) => {
+    if (!dragging) return;
+    dragging = false;
+    dialog.classList.remove('is-resizing');
+    document.body.classList.remove('is-drawer-resizing');
+    if (handle.hasPointerCapture(event.pointerId)) handle.releasePointerCapture(event.pointerId);
+  };
+
+  handle.addEventListener('pointerdown', (event) => {
+    if (!desktop.matches || event.button !== 0) return;
+    event.preventDefault();
+    event.stopPropagation();
+    dragging = true;
+    startX = event.clientX;
+    startW = dialog.getBoundingClientRect().width;
+    dialog.classList.add('is-resizing');
+    document.body.classList.add('is-drawer-resizing');
+    handle.setPointerCapture(event.pointerId);
+  });
+
+  handle.addEventListener('pointermove', (event) => {
+    if (!dragging) return;
+    const { min, max } = limits();
+    const next = Math.round(Math.max(min, Math.min(max, startW + (startX - event.clientX))));
+    chosen = next;
+    dialog.style.width = `${next}px`;
+    publish(next);
+  });
+
+  handle.addEventListener('pointerup', endDrag);
+  handle.addEventListener('pointercancel', endDrag);
+  desktop.addEventListener('change', apply);
+  window.addEventListener('resize', apply);
+}
+
 export function mountDrawer(onOpen: (panel: PanelId) => void) {
   const scrim = document.getElementById('scrim');
   const dialog = document.getElementById('drawer');
@@ -91,6 +175,7 @@ export function mountDrawer(onOpen: (panel: PanelId) => void) {
 
   fillAbout(aboutPanel);
   fillProjects(projectsPanel);
+  mountResize(dialog);
 
   let current: PanelId | null = null;
   let returnFocus: HTMLElement | null = null;

@@ -242,6 +242,20 @@ void main() {
   float amb = smoothstep(0.02, 0.2, rgb.r - rgb.b);
   rgb = mix(vec3(l2), rgb, mix(0.92, 0.85, amb));
   rgb += vec3(0.035, 0.03, 0.02) * smoothstep(0.4, 0.85, l2);
+  // The konbini fascia and the puddles under it are blue, white, and green.
+  // Sunny and sunset warm the whole plate; put that sign chroma back so the
+  // bands stay crisp in every mood. Warm window glass is left alone.
+  float store = smoothstep(0.55, 0.62, vUv.x) * (1.0 - smoothstep(0.86, 0.93, vUv.x));
+  store *= smoothstep(0.13, 0.19, vUv.y) * (1.0 - smoothstep(0.44, 0.52, vUv.y));
+  float srcL = max(dot(col, vec3(0.2126, 0.7152, 0.0722)), 0.03);
+  float blueS = smoothstep(0.03, 0.12, col.b - max(col.r, col.g * 0.9));
+  float greenS = smoothstep(0.035, 0.13, col.g - max(col.r * 1.1, col.b));
+  float spread = max(col.r, max(col.g, col.b)) - min(col.r, min(col.g, col.b));
+  float whiteS = smoothstep(0.42, 0.72, srcL) * (1.0 - smoothstep(0.045, 0.16, spread));
+  float sign = clamp(max(blueS, max(greenS, whiteS)), 0.0, 1.0);
+  float outL = dot(rgb, vec3(0.2126, 0.7152, 0.0722));
+  vec3 kept = col * (outL / srcL);
+  rgb = mix(rgb, kept, store * sign);
   gl_FragColor = vec4(rgb, 1.0);
 }
 `;
@@ -280,6 +294,11 @@ void main() {
   vec3 washCol = mix(vec3(0.98, 0.50, 0.30), vec3(1.0, 0.74, 0.38), smoothstep(0.2, 0.7, vUv.y));
   vec3 sunCol = mix(washCol, vec3(1.0, 0.94, 0.72), smoothstep(0.15, 0.85, sunBeam));
   float sunA = clamp(sunWash * 0.1 + sunBeam * 0.4, 0.0, 0.48) * uMood.y;
+  // Ease the sunset veil on the lower-right storefront so the blue and green
+  // fascia still read through the glass.
+  float signGlass = smoothstep(0.58, 0.70, vUv.x) * (1.0 - smoothstep(0.96, 1.0, vUv.x));
+  signGlass *= smoothstep(0.06, 0.16, vUv.y) * (1.0 - smoothstep(0.40, 0.52, vUv.y));
+  sunA *= mix(1.0, 0.38, signGlass);
   float mist = smoothstep(0.0, 0.4, vUv.y) * (uMood.z * 0.5 + uMood.w * 0.32 + uMood.x * 0.12 + uMood.y * 0.18);
   rgb += vec3(1.0, 0.93, 0.8) * mist * 0.07;
   float baseA = rainA * 0.7 + beam * 0.28 + mist * 0.1;
@@ -1015,7 +1034,7 @@ export async function start(opts: {
   // Head, shoulders, and chair. Kept clear of the monitor, the laptop, the lamp, and the sheltie.
   const ryota = hotPlate(0.66, 0.53, 0.26, 0.5, 0.022);
   ryota.renderOrder = 6;
-  scene.add(tag(ryota, 'ryota', 'About'));
+  scene.add(tag(ryota, 'ryota', 'About Me'));
 
   const hazeMat = new ShaderMaterial({
     uniforms: { uLamp: lampUniform },
