@@ -1,0 +1,234 @@
+import { about, projects, type ContentLink, type PanelId } from './content';
+
+const PANELS: PanelId[] = ['about', 'projects'];
+
+function isPanel(value: string): value is PanelId {
+  return value === 'about' || value === 'projects';
+}
+
+function panelFromHash(hash: string): PanelId | null {
+  const name = hash.replace(/^#/, '');
+  return isPanel(name) ? name : null;
+}
+
+function reducedMotion(): boolean {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function el<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string): HTMLElementTagNameMap[K] {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  return node;
+}
+
+function addLink(parent: HTMLElement, link: ContentLink) {
+  const a = el('a');
+  a.href = link.href;
+  a.textContent = link.label;
+  if (link.href.startsWith('http')) {
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+  }
+  parent.append(a);
+}
+
+function fillAbout(panel: HTMLElement) {
+  const note = el('p', 'drawer-note');
+  note.textContent = about.note;
+  panel.append(note);
+  for (const text of about.paragraphs) {
+    const p = el('p');
+    p.textContent = text;
+    panel.append(p);
+  }
+  const stackLabel = el('h3');
+  stackLabel.textContent = about.stackLabel;
+  const pills = el('ul', 'pills');
+  for (const name of about.stack) {
+    const item = el('li');
+    item.textContent = name;
+    pills.append(item);
+  }
+  const links = el('div', 'drawer-links');
+  for (const link of about.links) addLink(links, link);
+  panel.append(stackLabel, pills, links);
+}
+
+function fillProjects(panel: HTMLElement) {
+  const note = el('p', 'drawer-note');
+  note.textContent = projects.note;
+  panel.append(note);
+  for (const item of projects.items) {
+    const card = el('article', 'project');
+    const title = el('h3');
+    title.textContent = item.title;
+    const summary = el('p');
+    summary.textContent = item.summary;
+    const tags = el('ul', 'pills');
+    for (const tag of item.tags) {
+      const li = el('li');
+      li.textContent = tag;
+      tags.append(li);
+    }
+    const links = el('div', 'project-links');
+    for (const link of item.links) addLink(links, link);
+    card.append(title, summary, tags, links);
+    panel.append(card);
+  }
+}
+
+export function mountDrawer(onOpen: (panel: PanelId) => void) {
+  const scrim = document.getElementById('scrim');
+  const dialog = document.getElementById('drawer');
+  const aboutPanel = document.getElementById('panel-about');
+  const projectsPanel = document.getElementById('panel-projects');
+  const closeButton = document.querySelector<HTMLButtonElement>('.drawer-close');
+  const tabs = PANELS.map((id) => document.getElementById(`tab-${id}`)).filter((node): node is HTMLButtonElement => node instanceof HTMLButtonElement);
+  const triggers = [...document.querySelectorAll<HTMLButtonElement>('[data-open]')];
+  if (!scrim || !dialog || !aboutPanel || !projectsPanel || !closeButton || tabs.length !== 2) {
+    return { open(_panel: PanelId) {}, close() {}, panel: () => null as PanelId | null };
+  }
+
+  fillAbout(aboutPanel);
+  fillProjects(projectsPanel);
+
+  let current: PanelId | null = null;
+  let returnFocus: HTMLElement | null = null;
+  let settling = false;
+
+  const background = () =>
+    [document.getElementById('view'), document.getElementById('mood'), document.getElementById('hint-fine'), document.getElementById('hint-coarse')].filter(
+      (node): node is HTMLElement => node instanceof HTMLElement,
+    );
+
+  const urlFor = (panel: PanelId | null) => {
+    const path = `${location.pathname}${location.search}`;
+    return panel ? `${path}#${panel}` : path;
+  };
+
+  const focusables = () =>
+    [...dialog.querySelectorAll<HTMLElement>('button, a[href]')].filter((node) => node.tabIndex >= 0 && node.getClientRects().length > 0);
+
+  const paintTabs = (panel: PanelId) => {
+    for (const tab of tabs) {
+      const on = tab.dataset.panel === panel;
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+    }
+    aboutPanel.hidden = panel !== 'about';
+    projectsPanel.hidden = panel !== 'projects';
+    dialog.setAttribute('aria-labelledby', `tab-${panel}`);
+    for (const trigger of triggers) {
+      trigger.setAttribute('aria-expanded', trigger.dataset.open === panel && current === panel ? 'true' : 'false');
+    }
+  };
+
+  const finishClose = () => {
+    if (current !== null || scrim.classList.contains('is-open')) return;
+    scrim.setAttribute('aria-hidden', 'true');
+    dialog.setAttribute('aria-hidden', 'true');
+    scrim.hidden = true;
+  };
+
+  const show = (panel: PanelId, push: boolean) => {
+    const changed = current !== panel;
+    if (current === null) {
+      returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      scrim.hidden = false;
+      scrim.setAttribute('aria-hidden', 'false');
+      dialog.setAttribute('aria-hidden', 'false');
+      for (const node of background()) node.inert = true;
+      if (reducedMotion()) scrim.classList.add('is-open');
+      else requestAnimationFrame(() => scrim.classList.add('is-open'));
+    }
+    current = panel;
+    paintTabs(panel);
+    if (push && location.hash !== `#${panel}`) history.pushState({ drawer: panel }, '', urlFor(panel));
+    if (changed) onOpen(panel);
+    const tab = tabs.find((node) => node.dataset.panel === panel);
+    tab?.focus();
+  };
+
+  const hide = (push: boolean) => {
+    if (current === null) return;
+    current = null;
+    scrim.classList.remove('is-open');
+    for (const trigger of triggers) trigger.setAttribute('aria-expanded', 'false');
+    for (const node of background()) node.inert = false;
+    if (push && location.hash) history.pushState({ drawer: null }, '', urlFor(null));
+    const back = returnFocus;
+    returnFocus = null;
+    if (back && document.contains(back) && back !== document.body) back.focus();
+    if (reducedMotion()) finishClose();
+    else {
+      settling = true;
+      const done = (event?: Event) => {
+        if (event instanceof TransitionEvent && event.propertyName !== 'transform') return;
+        if (!settling) return;
+        settling = false;
+        dialog.removeEventListener('transitionend', done);
+        finishClose();
+      };
+      dialog.addEventListener('transitionend', done);
+      window.setTimeout(done, 420);
+    }
+  };
+
+  for (const trigger of triggers) {
+    trigger.addEventListener('click', () => {
+      const panel = trigger.dataset.open;
+      if (isPanel(panel ?? '')) show(panel as PanelId, true);
+    });
+  }
+  for (const tab of tabs) {
+    tab.addEventListener('click', () => {
+      const panel = tab.dataset.panel;
+      if (isPanel(panel ?? '')) show(panel as PanelId, true);
+    });
+    tab.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+      event.preventDefault();
+      const index = tabs.indexOf(tab);
+      const next = tabs[(index + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      next?.click();
+    });
+  }
+  closeButton.addEventListener('click', () => hide(true));
+  scrim.addEventListener('click', (event) => {
+    if (event.target === scrim) hide(true);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (current === null) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      hide(true);
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const nodes = focusables();
+    if (nodes.length === 0) return;
+    const first = nodes[0]!;
+    const last = nodes[nodes.length - 1]!;
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+  window.addEventListener('popstate', () => {
+    const panel = panelFromHash(location.hash);
+    if (panel) show(panel, false);
+    else hide(false);
+  });
+
+  const initial = panelFromHash(location.hash);
+  if (initial) show(initial, false);
+
+  return {
+    open: (panel: PanelId) => show(panel, true),
+    close: () => hide(true),
+    panel: () => current,
+  };
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ryota Yamaoka — Software Engineer</title>
+    <meta
+      name="description"
+      content="Ryota Yamaoka is a software engineer. A quiet desk, a warm cup of coffee, and a window over Tokyo."
+    />
+    <meta name="theme-color" content="#2a211c" />
+    <meta property="og:title" content="Ryota Yamaoka — Software Engineer" />
+    <meta
+      property="og:description"
+      content="Ryota Yamaoka is a software engineer. A quiet desk, a warm cup of coffee, and a window over Tokyo."
+    />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%232a211c' width='32' height='32' rx='6'/%3E%3Crect x='6' y='8' width='20' height='12' rx='1.5' fill='%23f4ece4'/%3E%3Crect x='8' y='10' width='16' height='8' fill='%231a1718'/%3E%3Crect x='14' y='20' width='4' height='3' fill='%23d7d3cc'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="fallback" class="still" aria-hidden="true">
+      <div class="still-frame">
+        <img class="still-city" src="/src/assets/window-bg.webp" alt="" width="640" height="680" fetchpriority="high" decoding="async" />
+        <img class="still-room" src="/src/assets/room-fg.webp" alt="" width="1280" height="720" fetchpriority="high" decoding="async" />
+      </div>
+    </div>
+    <!--
+      Section hooks, left empty on purpose:
+      - #site-nav receives links when a section exists (remove hidden).
+      - #sections is the mount point for that section.
+      - Desk objects that open them post { type: 'select', id } from the worker.
+    -->
+    <canvas id="view" aria-hidden="true" aria-label="A desk by a window over Tokyo" aria-describedby="how-to-look"></canvas>
+    <header class="identity">
+      <h1>Ryota Yamaoka</h1>
+      <p class="role">Software Engineer</p>
+      <nav class="identity-nav" aria-label="Site">
+        <button type="button" data-open="about" aria-expanded="false" aria-controls="drawer">About</button>
+        <button type="button" data-open="projects" aria-expanded="false" aria-controls="drawer">Projects</button>
+      </nav>
+    </header>
+    <button id="mood" class="mood" type="button" hidden>Rainy</button>
+    <nav id="site-nav" aria-label="Site" hidden></nav>
+    <main id="sections" hidden></main>
+    <p id="landmark" class="landmark" hidden aria-live="polite"></p>
+    <p id="hint-fine" class="hint hint-fly hint-fine" hidden>Move the pointer to look around. Hover the desk, the konbini, or the tower.</p>
+    <p id="hint-coarse" class="hint hint-fly hint-coarse" hidden>Drag to look from the desk to the tower. Tap the mood button to change the light.</p>
+    <p id="how-to-look" class="sr-only">
+      A Japanese study with a monitor, an open laptop, a cup of coffee, and a sheltie on the desk, beside a window over a rainy Tokyo street.
+      Move the pointer to look around. On a phone, drag sideways between the desk and the tower. Hover the monitor,
+      laptop, mug, sheltie, konbini, or Tokyo Tower to read its name. About and Projects open a panel. Use the mood button to change the light.
+    </p>
+    <noscript>
+      <p class="hint">The desk needs JavaScript. The still room is the view.</p>
+    </noscript>
+    <div id="scrim" class="scrim" hidden>
+      <div id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="tab-about" aria-hidden="true">
+        <div class="drawer-bar">
+          <div class="drawer-tabs" role="tablist" aria-label="About and projects">
+            <button type="button" class="drawer-tab" role="tab" id="tab-about" data-panel="about" aria-selected="true" aria-controls="panel-about">About</button>
+            <button type="button" class="drawer-tab" role="tab" id="tab-projects" data-panel="projects" aria-selected="false" aria-controls="panel-projects" tabindex="-1">Projects</button>
+          </div>
+          <button type="button" class="drawer-close" aria-label="Close"><span aria-hidden="true">×</span></button>
+        </div>
+        <div class="drawer-body">
+          <div id="panel-about" role="tabpanel" aria-labelledby="tab-about"></div>
+          <div id="panel-projects" role="tabpanel" aria-labelledby="tab-projects" hidden></div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
