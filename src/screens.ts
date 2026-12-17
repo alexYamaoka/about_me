@@ -359,7 +359,8 @@ export function createScreens(small: boolean): Screens {
       pushLine('OK', `[lamp] ${on ? 'on' : 'off'}`, now);
     },
     nav(which) {
-      pushLine('OK', `[nav] open -> ${which}`, now);
+      const label = which === 'about' ? 'about me' : which;
+      pushLine('OK', `[nav] open -> ${label}`, now);
     },
   };
 }

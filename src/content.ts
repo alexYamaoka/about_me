@@ -13,7 +13,7 @@ export type ContentLink = {
 export const about = {
   note: 'Example bio — edit in src/content.ts',
   paragraphs: [
-    'This is placeholder copy for the About panel. Replace it with a short note in your own words.',
+    'This is placeholder copy for the About Me panel. Replace it with a short note in your own words.',
     'The sample links and the stack below are examples too. They are not a résumé.',
   ],
   stackLabel: 'Example stack',
