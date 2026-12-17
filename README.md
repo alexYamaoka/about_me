@@ -18,7 +18,7 @@ npm run preview
 ## Looking around
 
 - Move the pointer and the window glides over the city. On a narrow phone, drag sideways from the desk to the tower.
-- Hover the monitor, the laptop, the mug, the sheltie, the konbini, or Tokyo Tower to read its name. Hovering the sheltie smiles and wags for about a second after the pointer leaves. The opening frame sits low enough that her tail is in view. Click the desk lamp to turn it off; the bulb eases into the shade's amber, and the lamp comes back on when the light becomes night.
+- Hover the monitor, the laptop, the mug, the sheltie, the konbini, or Tokyo Tower to read its name. Hovering the sheltie smiles and wags for about a second after the pointer leaves. The opening frame sits low enough that her tail is in view. Click the konbini, or tap it on a phone, and a short original door chime plays. It is six electric-piano bell notes synthesized with the Web Audio API. There is no audio file. Click the desk lamp to turn it off; the bulb eases into the shade's amber, and the lamp comes back on when the light becomes night.
 - About and Projects, under the name or from Ryota and the screens, open a translucent panel. The address hash is `#about` or `#projects`, and it clears when the panel closes. Copy for both lives in `src/content.ts`.
 - Click one of those and the page receives that id. The click also appends a line to the log. The sheltie appends `[desk] pet sheltie 200 1ms`. Opening the panel appends `[nav] open -> about` or `[nav] open -> projects`.
 - The light opens on rainy, then moves to sunny, sunset, and night, about ten seconds each, with a short crossfade. The mood button steps to the next light immediately and starts that ten seconds over.
@@ -28,7 +28,7 @@ npm run preview
 
 Nothing but the desk ships here.
 
-- `onSelect` in `src/main.ts` receives `monitor`, `laptop`, `mug`, `sheltie`, `konbini`, or `tower`. Reveal `#sections` and a link in `#site-nav` from here.
+- `onSelect` in `src/main.ts` receives `monitor`, `laptop`, `mug`, `sheltie`, `konbini`, or `tower`. A konbini click plays the door chime. Reveal `#sections` and a link in `#site-nav` from here.
 - `#site-nav` and `#sections` in `index.html` are in the page and `hidden`.
 
 ## Screens and weather
@@ -56,15 +56,15 @@ A shared film grade lifts the black ink into a dusty warm matte, eases the amber
 
 | File | Raw | Gzip | Transferred |
 | --- | ---: | ---: | ---: |
-| `index.html` | 4,605 | 1,676 | 1,964 |
-| `assets/style-CwSk1gk0.css` | 7,045 | 2,183 | 2,483 |
-| `assets/index-DXeo3gZT.js` | 9,647 | 3,529 | 3,828 |
-| `assets/worker-DNbNHWCW.js` | 582,258 | 151,075 | 152,833 |
-| `assets/room-fg-I4CYfyXi.webp` | 77,252 | 77,274 | 77,552 |
-| `assets/window-bg-CA_aofgU.webp` | 47,750 | 47,778 | 48,050 |
+| `index.html` | 4,596 | 1,701 | 1,980 |
+| `assets/style-eV6Zi_ch.css` | 7,333 | 2,246 | 2,526 |
+| `assets/index-C9vFuTOm.js` | 11,631 | 4,395 | 4,675 |
+| `assets/worker-DNbNHWCW.js` | 582,258 | 151,094 | 152,833 |
+| `assets/room-fg-I4CYfyXi.webp` | 77,252 | 77,296 | 77,552 |
+| `assets/window-bg-CA_aofgU.webp` | 47,750 | 47,802 | 48,050 |
 | `robots.txt` | 23 | — | not on first paint |
 
-Initial JS is the boot script plus the worker: **151.0 KB gzipped** (3,529 bytes for the boot script, 151,075 bytes for the worker). The tail and face sprites are inlined in the worker. The boot script stays on the first paint path. The two drawings are in the first HTML, and the worker reuses those files. First-load transfer of HTML, CSS, both scripts, and both drawings is **286,710 bytes**. Both are inside the budget (initial JS under 200 KB gzipped, first load under 500 KB). The monitor texture is uploaded when a log line arrives or the cursor blinks, and the laptop editor uploads a few times a second. Neither canvas uploads on every frame.
+Initial JS is the boot script plus the worker: **151.8 KB gzipped** (4,395 bytes for the boot script, 151,094 bytes for the worker). The tail and face sprites are inlined in the worker. The boot script stays on the first paint path. The two drawings are in the first HTML, and the worker reuses those files. First-load transfer of HTML, CSS, both scripts, and both drawings is **287,616 bytes**. Both are inside the budget (initial JS under 200 KB gzipped, first load under 500 KB). The monitor texture is uploaded when a log line arrives or the cursor blinks, and the laptop editor uploads a few times a second. Neither canvas uploads on every frame.
 
 ## Lighthouse
 
@@ -72,9 +72,9 @@ Default Lighthouse 13.9 profiles against `vite preview` on this machine. Mobile 
 
 | | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Mobile | 100 | 100 | 100 | 100 | 1.5 s | 40 ms | 0 |
+| Mobile | 100 | 100 | 100 | 100 | 1.6 s | 0 ms | 0 |
 | Desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 ms | 0 |
 
-Mobile FCP 0.8 s, speed index 0.9 s, time to interactive 1.5 s. Desktop FCP 0.2 s, speed index 0.4 s, time to interactive 0.4 s. Mobile LCP is the room painting (`.still-room`), 1,512 ms. Desktop LCP is the same painting, 367 ms.
+Mobile FCP 0.8 s, speed index 0.8 s, time to interactive 1.6 s. Desktop FCP 0.2 s, speed index 0.3 s, time to interactive 0.4 s. Mobile LCP is 1.6 s. Desktop LCP is 0.4 s.
 
 Frame rate on this machine is software WebGL (SwiftShader), so it is not a 60 fps desktop measurement. The loop runs off the main thread. A desktop GPU is what the 60 fps target assumes. The pixel-ratio cap is there for weaker devices.

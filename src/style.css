@@ -396,16 +396,25 @@ body:has(.scrim.is-open) .mood {
 .hint {
   position: fixed;
   z-index: 2;
-  left: calc(0.75rem + env(safe-area-inset-left));
-  bottom: calc(0.75rem + env(safe-area-inset-bottom));
-  max-width: min(18rem, calc(100vw - 1.5rem));
+  left: 50%;
+  bottom: calc(0.8rem + env(safe-area-inset-bottom));
+  width: max-content;
+  max-width: calc(100vw - 1.5rem - env(safe-area-inset-left) - env(safe-area-inset-right));
   margin: 0;
-  padding: 0.5rem 0.7rem;
-  background: var(--panel);
-  color: #e7e1d6;
-  font-size: 0.875rem;
+  padding: 0.42rem 0.9rem;
+  transform: translateX(-50%);
+  border: 1px solid rgba(247, 241, 232, 0.34);
+  border-radius: 999px;
+  background: rgba(28, 20, 16, 0.34);
+  color: #f7f1e8;
+  font-size: 0.8125rem;
   line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 1px 1px rgba(18, 10, 6, 0.55);
   pointer-events: none;
+  backdrop-filter: blur(8px) saturate(1.15);
+  -webkit-backdrop-filter: blur(8px) saturate(1.15);
 }
 
 .hint-coarse {
@@ -454,9 +463,11 @@ body:has(.scrim.is-open) .mood {
     bottom: calc(0.75rem + env(safe-area-inset-bottom));
     right: calc(0.75rem + env(safe-area-inset-right));
   }
+}
 
+@media (max-width: 520px) and (orientation: portrait) {
   .hint {
-    max-width: min(13rem, calc(100vw - 7.5rem));
+    bottom: calc(4.85rem + env(safe-area-inset-bottom));
   }
 }
 
