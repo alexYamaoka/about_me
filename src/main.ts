@@ -1,4 +1,4 @@
-import { playKonbiniChime, primeChime } from './chime';
+import { playKonbiniChime } from './chime';
 import { mountDrawer } from './drawer';
 import { MOOD_LABEL, nextMood, parseMood, type MoodName } from './moods';
 
@@ -177,13 +177,7 @@ function boot() {
     [offscreen],
   );
 
-  let downX = 0;
-  let downY = 0;
-  let downId = -1;
   canvas.addEventListener('pointerdown', (event) => {
-    downX = event.clientX;
-    downY = event.clientY;
-    downId = event.pointerId;
     const p = local(event.clientX, event.clientY);
     try {
       canvas.setPointerCapture(event.pointerId);
@@ -197,9 +191,6 @@ function boot() {
     post({ type: 'pointer', phase: 'move', id: event.pointerId, x: p.x, y: p.y });
   });
   const endPointer = (event: PointerEvent) => {
-    if (event.type === 'pointerup' && event.pointerId === downId && Math.hypot(event.clientX - downX, event.clientY - downY) <= 10) {
-      primeChime();
-    }
     const p = local(event.clientX, event.clientY);
     post({
       type: 'pointer',
