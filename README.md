@@ -18,7 +18,7 @@ npm run preview
 ## Looking around
 
 - Move the pointer and the window glides over the city. On a narrow phone, drag sideways from the desk to the tower.
-- Hover the monitor, the laptop, the mug, the sheltie, the konbini, or Tokyo Tower to read its name. Hovering the sheltie smiles and wags for about a second after the pointer leaves. The opening frame sits low enough that her tail is in view. Click the konbini, or tap it on a phone, and a short original door chime plays. It is six electric-piano bell notes synthesized with the Web Audio API. There is no audio file. Click the desk lamp to turn it off; the bulb eases into the shade's amber, and the lamp comes back on when the light becomes night.
+- Hover the monitor, the laptop, the mug, the sheltie, the konbini, or Tokyo Tower to read its name. Hovering the sheltie smiles and wags for about a second after the pointer leaves. The opening frame sits low enough that her tail is in view. Click the konbini, or tap it on a phone, and a short original door chime plays. It is a ten-note electronic bell phrase synthesized with the Web Audio API: a glassy tone, a bouncy opening, a short breath, and a bright answer in D major. There is no audio file. Click the desk lamp to turn it off; the bulb eases into the shade's amber, and the lamp comes back on when the light becomes night.
 - About and Projects, under the name or from Ryota and the screens, open a translucent panel. The address hash is `#about` or `#projects`, and it clears when the panel closes. Copy for both lives in `src/content.ts`.
 - Click one of those and the page receives that id. The click also appends a line to the log. The sheltie appends `[desk] pet sheltie 200 1ms`. Opening the panel appends `[nav] open -> about` or `[nav] open -> projects`.
 - The light opens on rainy, then moves to sunny, sunset, and night, about ten seconds each, with a short crossfade. The mood button steps to the next light immediately and starts that ten seconds over.
@@ -56,15 +56,15 @@ A shared film grade lifts the black ink into a dusty warm matte, eases the amber
 
 | File | Raw | Gzip | Transferred |
 | --- | ---: | ---: | ---: |
-| `index.html` | 4,596 | 1,701 | 1,980 |
+| `index.html` | 4,596 | 1,699 | 1,980 |
 | `assets/style-eV6Zi_ch.css` | 7,333 | 2,246 | 2,526 |
-| `assets/index-C9vFuTOm.js` | 11,631 | 4,395 | 4,675 |
+| `assets/index-bcL22bWY.js` | 13,867 | 5,143 | 5,432 |
 | `assets/worker-DNbNHWCW.js` | 582,258 | 151,094 | 152,833 |
 | `assets/room-fg-I4CYfyXi.webp` | 77,252 | 77,296 | 77,552 |
 | `assets/window-bg-CA_aofgU.webp` | 47,750 | 47,802 | 48,050 |
 | `robots.txt` | 23 | — | not on first paint |
 
-Initial JS is the boot script plus the worker: **151.8 KB gzipped** (4,395 bytes for the boot script, 151,094 bytes for the worker). The tail and face sprites are inlined in the worker. The boot script stays on the first paint path. The two drawings are in the first HTML, and the worker reuses those files. First-load transfer of HTML, CSS, both scripts, and both drawings is **287,616 bytes**. Both are inside the budget (initial JS under 200 KB gzipped, first load under 500 KB). The monitor texture is uploaded when a log line arrives or the cursor blinks, and the laptop editor uploads a few times a second. Neither canvas uploads on every frame.
+Initial JS is the boot script plus the worker: **152.6 KB gzipped** (5,143 bytes for the boot script, 151,094 bytes for the worker). The tail and face sprites are inlined in the worker. The boot script stays on the first paint path. The two drawings are in the first HTML, and the worker reuses those files. First-load transfer of HTML, CSS, both scripts, and both drawings is **288,373 bytes**. Both are inside the budget (initial JS under 200 KB gzipped, first load under 500 KB). The monitor texture is uploaded when a log line arrives or the cursor blinks, and the laptop editor uploads a few times a second. Neither canvas uploads on every frame.
 
 ## Lighthouse
 
