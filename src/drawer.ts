@@ -36,22 +36,73 @@ function fillAbout(panel: HTMLElement) {
   const note = el('p', 'drawer-note');
   note.textContent = about.note;
   panel.append(note);
-  for (const text of about.paragraphs) {
+  for (const block of about.paragraphs) {
     const p = el('p');
-    p.textContent = text;
-    panel.append(p);
+    if (typeof block === 'string') {
+      p.textContent = block;
+      panel.append(p);
+      continue;
+    }
+    p.textContent = block.intro;
+    const list = el('ul', 'about-list');
+    for (const entry of block.list) {
+      const li = el('li');
+      const label = el('strong');
+      label.textContent = `${entry.label}: `;
+      li.append(label, entry.text);
+      list.append(li);
+    }
+    panel.append(p, list);
   }
+  const interestsLabel = el('h3');
+  interestsLabel.textContent = about.interestsLabel;
+  const interests = el('ul', 'pills');
+  for (const name of about.interests) {
+    const li = el('li');
+    li.textContent = name;
+    interests.append(li);
+  }
+  panel.append(interestsLabel, interests);
   const stackLabel = el('h3');
   stackLabel.textContent = about.stackLabel;
-  const pills = el('ul', 'pills');
-  for (const name of about.stack) {
-    const item = el('li');
-    item.textContent = name;
-    pills.append(item);
+  const pills = el('dl', 'stack');
+  for (const group of about.stack) {
+    const term = el('dt');
+    term.textContent = group.label;
+    const detail = el('dd');
+    const list = el('ul', 'pills');
+    for (const name of group.items) {
+      const item = el('li');
+      item.textContent = name;
+      list.append(item);
+    }
+    detail.append(list);
+    pills.append(term, detail);
   }
+  const dog = el('section', 'dog');
+  const photo = el('img', 'dog-photo');
+  // lazy, sizes and srcset before src, so the browser fetches only the one size it needs, on first view.
+  photo.loading = 'lazy';
+  photo.decoding = 'async';
+  photo.alt = about.dog.alt;
+  photo.width = about.dog.photoWidth;
+  photo.height = about.dog.photoHeight;
+  photo.sizes = about.dog.sizes;
+  photo.srcset = about.dog.srcset;
+  photo.src = about.dog.photo;
+  const dogText = el('div', 'dog-text');
+  const dogName = el('h3');
+  dogName.textContent = about.dog.name;
+  dogText.append(dogName);
+  for (const line of about.dog.text) {
+    const p = el('p');
+    p.textContent = line;
+    dogText.append(p);
+  }
+  dog.append(photo, dogText);
   const links = el('div', 'drawer-links');
   for (const link of about.links) addLink(links, link);
-  panel.append(stackLabel, pills, links);
+  panel.append(stackLabel, pills, dog, links);
 }
 
 function fillProjects(panel: HTMLElement) {

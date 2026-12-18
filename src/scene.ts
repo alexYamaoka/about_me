@@ -977,7 +977,7 @@ export async function start(opts: {
 
   const sheltie = hotPlate(coords.sheltieCenter[0], coords.sheltieCenter[1], 0.09, 0.16, 0.016);
   sheltie.renderOrder = 6;
-  scene.add(tag(sheltie, 'sheltie', 'sheltie'));
+  scene.add(tag(sheltie, 'sheltie', 'Alice'));
 
   const glowMat = new ShaderMaterial({
     uniforms: {
