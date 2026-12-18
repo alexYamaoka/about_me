@@ -1,3 +1,4 @@
+import { armAudio, playSheltieBark } from './bark';
 import { playKonbiniChime } from './chime';
 import { mountDrawer } from './drawer';
 import { MOOD_LABEL, nextMood, parseMood, type MoodName } from './moods';
@@ -15,9 +16,14 @@ function postWorker(msg: object) {
   else queued.push(msg);
 }
 
-const drawer = mountDrawer((panel) => {
-  postWorker({ type: 'nav', id: panel });
-});
+const drawer = mountDrawer(
+  (panel) => {
+    postWorker({ type: 'nav', id: panel });
+  },
+  (open) => {
+    postWorker({ type: 'drawer', open });
+  },
+);
 
 const canvas = document.querySelector<HTMLCanvasElement>('#view');
 const moodButton = document.querySelector<HTMLButtonElement>('#mood');
@@ -73,11 +79,15 @@ function markReady() {
 
 function onSelect(id: string) {
   if (id === 'konbini') playKonbiniChime();
+  else if (id === 'sheltie') playSheltieBark();
   else if (id === 'ryota') drawer.open('about');
   else if (id === 'monitor' || id === 'laptop') drawer.open('projects');
 }
 
 const label = document.getElementById('landmark');
+const labelText = document.getElementById('landmark-text');
+const soundIcon = document.getElementById('landmark-sound');
+const powerIcon = document.getElementById('landmark-power');
 let pointX = 0;
 let pointY = 0;
 let mood: MoodName = 'rainy';
@@ -95,9 +105,16 @@ function showHover(id: string | null, text: string) {
     canvas.classList.remove('is-hot');
     return;
   }
-  label.hidden = false;
-  label.textContent = text;
   canvas.classList.add('is-hot');
+  if (id === 'mug') {
+    label.hidden = true;
+    return;
+  }
+  if (labelText) labelText.textContent = text;
+  // SVG elements do not reflect the HTML hidden property, so toggle the attribute.
+  soundIcon?.toggleAttribute('hidden', id !== 'sheltie' && id !== 'konbini');
+  powerIcon?.toggleAttribute('hidden', id !== 'lamp');
+  label.hidden = false;
   placeLabel();
 }
 
@@ -173,11 +190,13 @@ function boot() {
       small: Math.min(rect.width, rect.height) < 720 || (memory !== undefined && memory <= 2),
       mood: asked,
       pinned: asked !== null,
+      probe: new URLSearchParams(location.search).has('probe'),
     },
     [offscreen],
   );
 
   canvas.addEventListener('pointerdown', (event) => {
+    armAudio();
     const p = local(event.clientX, event.clientY);
     try {
       canvas.setPointerCapture(event.pointerId);
@@ -191,6 +210,7 @@ function boot() {
     post({ type: 'pointer', phase: 'move', id: event.pointerId, x: p.x, y: p.y });
   });
   const endPointer = (event: PointerEvent) => {
+    if (event.type === 'pointerup') armAudio();
     const p = local(event.clientX, event.clientY);
     post({
       type: 'pointer',
