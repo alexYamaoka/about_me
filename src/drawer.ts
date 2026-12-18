@@ -161,7 +161,7 @@ function mountResize(dialog: HTMLElement) {
   window.addEventListener('resize', apply);
 }
 
-export function mountDrawer(onOpen: (panel: PanelId) => void) {
+export function mountDrawer(onOpen: (panel: PanelId) => void, onVisible?: (open: boolean) => void) {
   const scrim = document.getElementById('scrim');
   const dialog = document.getElementById('drawer');
   const aboutPanel = document.getElementById('panel-about');
@@ -180,6 +180,12 @@ export function mountDrawer(onOpen: (panel: PanelId) => void) {
   let current: PanelId | null = null;
   let returnFocus: HTMLElement | null = null;
   let settling = false;
+  let visible = false;
+  const setVisible = (open: boolean) => {
+    if (visible === open) return;
+    visible = open;
+    onVisible?.(open);
+  };
 
   const background = () =>
     [document.getElementById('view'), document.getElementById('mood'), document.getElementById('hint-fine'), document.getElementById('hint-coarse')].filter(
@@ -213,6 +219,7 @@ export function mountDrawer(onOpen: (panel: PanelId) => void) {
     scrim.setAttribute('aria-hidden', 'true');
     dialog.setAttribute('aria-hidden', 'true');
     scrim.hidden = true;
+    setVisible(false);
   };
 
   const show = (panel: PanelId, push: boolean) => {
@@ -225,6 +232,7 @@ export function mountDrawer(onOpen: (panel: PanelId) => void) {
       for (const node of background()) node.inert = true;
       if (reducedMotion()) scrim.classList.add('is-open');
       else requestAnimationFrame(() => scrim.classList.add('is-open'));
+      setVisible(true);
     }
     current = panel;
     paintTabs(panel);

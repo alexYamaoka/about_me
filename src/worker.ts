@@ -11,6 +11,7 @@ type Init = {
   small: boolean;
   mood: string | null;
   pinned: boolean;
+  probe?: boolean;
 };
 
 type Input =
@@ -20,7 +21,8 @@ type Input =
   | { type: 'onscreen'; value: boolean }
   | { type: 'reduced'; value: boolean }
   | { type: 'mood'; name: MoodName }
-  | { type: 'nav'; id: 'about' | 'projects' };
+  | { type: 'nav'; id: 'about' | 'projects' }
+  | { type: 'drawer'; open: boolean };
 
 const pending: Input[] = [];
 let handle: SceneHandle | null = null;
@@ -36,6 +38,7 @@ function apply(msg: Input) {
   else if (msg.type === 'onscreen') handle.setOnScreen(msg.value);
   else if (msg.type === 'reduced') handle.setReduced(msg.value);
   else if (msg.type === 'nav') handle.noteNav(msg.id);
+  else if (msg.type === 'drawer') handle.setDrawer(msg.open);
   else handle.setMood(msg.name);
 }
 
@@ -59,6 +62,9 @@ self.onmessage = (event: MessageEvent<Init | Input>) => {
     })
       .then((next) => {
         handle = next;
+        if (msg.probe) {
+          (self as unknown as { __spark?: () => ReturnType<SceneHandle['sampleSparks']> }).__spark = () => next.sampleSparks();
+        }
         const queued = pending.splice(0);
         for (const item of queued) apply(item);
       })

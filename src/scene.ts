@@ -480,7 +480,9 @@ export type SceneHandle = {
   setOnScreen: (next: boolean) => void;
   setReduced: (next: boolean) => void;
   setMood: (name: MoodName) => void;
+  setDrawer: (open: boolean) => void;
   noteNav: (which: 'about' | 'projects') => void;
+  sampleSparks: () => { held: boolean; time: number; x: number; y: number };
 };
 
 function weakGpu(): boolean {
@@ -791,6 +793,7 @@ export async function start(opts: {
 
   const moodUniform = { value: moodW.slice() as [number, number, number, number] };
   const timeUniform = { value: 0 };
+  const sparkTime = { value: 0 };
   const lampUniform = { value: 1 };
   const deskUniform = { value: 0.78 };
   const stillUniform = { value: opts.reduced ? 1 : 0 };
@@ -1054,7 +1057,7 @@ export async function start(opts: {
 
   const sparkMat = new ShaderMaterial({
     uniforms: {
-      uTime: timeUniform,
+      uTime: sparkTime,
       uLamp: lampUniform,
       uStill: stillUniform,
       uHeight: sparkHeight,
@@ -1175,6 +1178,8 @@ export async function start(opts: {
   let pixelRatio = opts.dpr;
   let dprCap = Math.min(opts.dpr || 1, weak || opts.small ? 1.35 : 2);
   let reduced = opts.reduced;
+  let drawerOpen = false;
+  let sparkElapsed = 0;
   let visible = true;
   let onScreen = true;
   let alive = true;
@@ -1454,6 +1459,10 @@ export async function start(opts: {
     const still = reduced || !animate;
     stillUniform.value = still ? 1 : 0;
     if (!still) timeUniform.value = elapsed;
+    if (!still && !drawerOpen) {
+      sparkElapsed += Math.min(dt, 0.05);
+      sparkTime.value = sparkElapsed;
+    }
     const wagTarget = !still && (sheltieHot || performance.now() < wagUntil) ? 1 : 0;
     const step = Math.max(dt, 0.016);
     wag += (wagTarget - wag) * (1 - Math.exp(-16 * step));
@@ -1471,7 +1480,7 @@ export async function start(opts: {
     }
     blendMood(Math.max(dt, 0.016), reduced || (!animate && elapsed === 0));
     blendLamp(Math.max(dt, 0.016), reduced || (!animate && elapsed === 0));
-    if (!still) stirSparks(Math.max(dt, 0.016));
+    if (!still && !drawerOpen) stirSparks(Math.max(dt, 0.016));
     spring(Math.max(dt, 0.016), reduced);
     placeCamera();
     renderer.render(scene, camera);
@@ -1654,9 +1663,23 @@ export async function start(opts: {
     setMood(name) {
       applyMood(name);
     },
+    setDrawer(open) {
+      drawerOpen = open;
+      pointerHas = false;
+    },
     noteNav(which) {
       screens.nav(which);
       if (reduced || !running) renderFrame(0, false);
+    },
+    sampleSparks() {
+      let x = 0;
+      let y = 0;
+      const step = Math.max(1, Math.floor(sparkCount / 6));
+      for (let i = 0; i < sparkCount; i += step) {
+        x += sparkPos[i * 3] ?? 0;
+        y += sparkPos[i * 3 + 1] ?? 0;
+      }
+      return { held: drawerOpen, time: sparkTime.value, x, y };
     },
   };
 }
