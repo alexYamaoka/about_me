@@ -1,7 +1,7 @@
 // Separate file (never inlined). The URL is only a string until the first konbini click.
 import chimeUrl from './assets/konbini-chime.mp3?url&no-inline';
 
-const VOLUME = 0.7;
+const VOLUME = 0.49; // 70% of the previous 0.7
 
 let clip: HTMLAudioElement | null = null;
 
