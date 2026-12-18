@@ -24,7 +24,7 @@ export const about = {
       list: [
         { label: 'Building', text: 'new features and services, and migrating live systems to new infrastructure.' },
         { label: 'Keeping it running', text: 'production support with Dynatrace and Splunk, from triaging alerts to fixing incidents.' },
-        { label: 'Making the team faster', text: 'test automation and, lately, an AI pipeline that triages security findings.' },
+        { label: 'Making the team faster', text: 'regression automation and an AI pipeline that triages security findings.' },
       ],
     },
     "Outside work I build things to learn how systems behave: a Kafka log-streaming pipeline, an NLP pipeline that reads 300K+ Yahoo! Japan news comments for sentiment, and a Raft key-value store in Go that I'm writing now.",
