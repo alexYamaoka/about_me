@@ -133,7 +133,7 @@ export const projects = {
       tags: ['Python', 'Streamlit', 'Pandas', 'Plotly', 'FastF1'],
       image: { src480: f1480, src800: f1800, width: 800, height: 410,
         alt: 'Live race replay of the 2024 Australian Grand Prix: drivers on the track map with a live standings tower' },
-      links: [gh('formula1_telemetry'), { label: 'Demo video', href: 'https://www.youtube.com/watch?v=cO7lA_vxitY' }],
+      links: [gh('formula1_telemetry')],
     },
   ],
 };
