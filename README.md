@@ -18,7 +18,7 @@ npm run preview
 ## Looking around
 
 - Move the pointer and the window glides over the city. On a narrow phone, drag sideways from the desk to the tower.
-- Hover the monitor, the laptop, the mug, the sheltie, the konbini, or Tokyo Tower to read its name. Hovering the sheltie smiles and wags for about a second after the pointer leaves. The opening frame sits low enough that her tail is in view. Click the konbini, or tap it on a phone, and a short door chime plays. The clip is `src/assets/konbini-chime.mp3` (about six seconds, stereo), imported as a Vite asset URL so the built file keeps `base: './'`. The page creates the audio element on that click, at volume 0.7, and a repeat click restarts it from the beginning. The MP3 is not requested until then. Click the desk lamp to turn it off; the bulb eases into the shade's amber, and the lamp comes back on when the light becomes night.
+- Hover the monitor, the laptop, the mug, the sheltie, the konbini, or Tokyo Tower to read its name. Hovering the sheltie smiles and wags for about a second after the pointer leaves. The opening frame sits low enough that her tail is in view. Click the konbini, or tap it on a phone, and a short door chime plays. The clip is `src/assets/konbini-chime.mp3` (about six seconds, stereo), imported as a Vite asset URL (`?url&no-inline`) so the built file keeps `base: './'` and is never inlined into JavaScript. The page creates the audio element on that click, at volume 0.7, and a repeat click restarts it from the beginning. The MP3 is not requested until then. Click or tap the sheltie and a short bark plays from `src/assets/sheltie-bark.mp3` (10,223 bytes), imported the same way. The page creates that audio element on the click, at volume 0.7, and a repeat click restarts it from the beginning. The bark is not requested until then. Click the desk lamp to turn it off; the bulb eases into the shade's amber, and the lamp comes back on when the light becomes night.
 - About and Projects, under the name or from Ryota and the screens, open a translucent panel. The address hash is `#about` or `#projects`, and it clears when the panel closes. Copy for both lives in `src/content.ts`.
 - Click one of those and the page receives that id. The click also appends a line to the log. The sheltie appends `[desk] pet sheltie 200 1ms`. Opening the panel appends `[nav] open -> about` or `[nav] open -> projects`.
 - The light opens on rainy, then moves to sunny, sunset, and night, about ten seconds each, with a short crossfade. The mood button steps to the next light immediately and starts that ten seconds over.
@@ -28,7 +28,7 @@ npm run preview
 
 Nothing but the desk ships here.
 
-- `onSelect` in `src/main.ts` receives `monitor`, `laptop`, `mug`, `sheltie`, `konbini`, or `tower`. A konbini click plays the door chime from `src/assets/konbini-chime.mp3`. Reveal `#sections` and a link in `#site-nav` from here.
+- `onSelect` in `src/main.ts` receives `monitor`, `laptop`, `mug`, `sheltie`, `konbini`, or `tower`. A konbini click plays the door chime from `src/assets/konbini-chime.mp3`. A sheltie click plays the bark from `src/assets/sheltie-bark.mp3`. Reveal `#sections` and a link in `#site-nav` from here.
 - `#site-nav` and `#sections` in `index.html` are in the page and `hidden`.
 
 ## Screens and weather
@@ -49,7 +49,7 @@ A shared film grade lifts the black ink into a dusty warm matte, eases the amber
 - The loop stops when the tab is hidden or the canvas leaves the viewport.
 - `prefers-reduced-motion`: one still frame, no scrolling log, no rain motion, no sheltie motion, no drifting or stirred sparkles, no mood cycle, and no parallax spring. A drag still moves the phone view, and a click still changes the mood.
 - Without WebGL, the painted room stays on screen and the hint says the interactive desk cannot start.
-- The konbini chime is a separate `.mp3` in `dist/assets/`. Nothing creates an audio element or requests that file until the konbini is clicked or tapped, so it stays out of the first-load transfer.
+- The konbini chime and the sheltie bark are separate `.mp3` files in `dist/assets/`. Nothing creates an audio element or requests either file until that object is clicked or tapped, so both stay out of the first-load transfer.
 
 ## Production build
 
@@ -57,17 +57,19 @@ A shared film grade lifts the black ink into a dusty warm matte, eases the amber
 
 | File | Raw | Gzip | Transferred |
 | --- | ---: | ---: | ---: |
-| `index.html` | 4,596 | 1,700 | 1,981 |
-| `assets/style-eV6Zi_ch.css` | 7,333 | 2,246 | 2,526 |
-| `assets/index-BiPW7GBs.js` | 9,999 | 3,728 | 4,003 |
-| `assets/worker-DNbNHWCW.js` | 582,258 | 151,094 | 152,833 |
-| `assets/room-fg-I4CYfyXi.webp` | 77,252 | 77,296 | 77,552 |
-| `assets/window-bg-CA_aofgU.webp` | 47,750 | 47,802 | 48,050 |
+| `index.html` | 5,446 | 1,927 | 2,225 |
+| `assets/style-2LsEFKMJ.css` | 8,425 | 2,484 | 2,785 |
+| `assets/index-Dc8rOOLR.js` | 12,165 | 4,344 | 4,644 |
+| `assets/worker-DNTW3rWD.js` | 583,915 | 151,600 | 153,459 |
+| `assets/room-fg-I4CYfyXi.webp` | 77,252 | 77,283 | 77,552 |
+| `assets/window-bg-Dj8MzsNe.webp` | 47,182 | 47,215 | 47,482 |
 | `robots.txt` | 23 | — | not on first paint |
 
-Initial JS is the boot script plus the worker: **151.2 KB gzipped** (3,728 bytes for the boot script, 151,094 bytes for the worker). The tail and face sprites are inlined in the worker. The boot script stays on the first paint path. The two drawings are in the first HTML, and the worker reuses those files. First-load transfer of HTML, CSS, both scripts, and both drawings is **286,945 bytes**. The chime is not in that figure. Both are inside the budget (initial JS under 200 KB gzipped, first load under 500 KB). The monitor texture is uploaded when a log line arrives or the cursor blinks, and the laptop editor uploads a few times a second. Neither canvas uploads on every frame.
+Initial JS is the boot script plus the worker: **152.3 KB gzipped** (4,344 bytes for the boot script, 151,600 bytes for the worker). The tail and face sprites are inlined in the worker. The boot script stays on the first paint path. The two drawings are in the first HTML, and the worker reuses those files. First-load transfer of HTML, CSS, both scripts, and both drawings is **288,147 bytes**. The chime and the bark are not in that figure. Both are inside the budget (initial JS under 200 KB gzipped, first load under 500 KB). The monitor texture is uploaded when a log line arrives or the cursor blinks, and the laptop editor uploads a few times a second. Neither canvas uploads on every frame.
 
 The door chime is its own file, `assets/konbini-chime-8kV6Vv_U.mp3`, 146,121 bytes, served as `audio/mpeg`. Vite keeps it out of the JavaScript. The first load does not request it. The click creates the audio element, and that is the first request. Chrome's `transferSize` for that response is 146,421 bytes. A repeat click restarts the same element from the start and does not download it again.
+
+The sheltie bark is its own file, `assets/sheltie-bark-BqPTq3AE.mp3`, 10,223 bytes, served as `audio/mpeg`. It is imported with `?url&no-inline`, so Vite emits it as a separate asset and does not inline it into JavaScript. The first load does not request it. The click creates the audio element, and that is the first request. Chrome's `transferSize` for that response is 10,523 bytes. A repeat click restarts the same element from the start and does not download it again.
 
 ## Lighthouse
 
@@ -76,8 +78,8 @@ Default Lighthouse 13.9 profiles against `vite preview` on this machine. Mobile 
 | | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Mobile | 100 | 100 | 100 | 100 | 1.6 s | 0 ms | 0 |
-| Desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 ms | 0 |
+| Desktop | 100 | 100 | 100 | 100 | 0.4 s | 0 ms | 0 |
 
-Mobile FCP 0.8 s, speed index 0.8 s, time to interactive 1.6 s. Desktop FCP 0.2 s, speed index 0.3 s, time to interactive 0.3 s. Mobile LCP is 1.6 s. Desktop LCP is 0.3 s. The chime was not requested during either run.
+Mobile FCP 0.8 s, speed index 0.8 s, time to interactive 1.6 s. Desktop FCP 0.2 s, speed index 0.3 s, time to interactive 0.4 s. Mobile LCP is 1.6 s. Desktop LCP is 0.4 s. The chime and the bark were not requested during either run.
 
 Frame rate on this machine is software WebGL (SwiftShader), so it is not a 60 fps desktop measurement. The loop runs off the main thread. A desktop GPU is what the 60 fps target assumes. The pixel-ratio cap is there for weaker devices.

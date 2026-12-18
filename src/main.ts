@@ -1,4 +1,4 @@
-import { armAudio, playSheltieBark } from './bark';
+import { playSheltieBark } from './bark';
 import { playKonbiniChime } from './chime';
 import { mountDrawer } from './drawer';
 import { MOOD_LABEL, nextMood, parseMood, type MoodName } from './moods';
@@ -196,7 +196,6 @@ function boot() {
   );
 
   canvas.addEventListener('pointerdown', (event) => {
-    armAudio();
     const p = local(event.clientX, event.clientY);
     try {
       canvas.setPointerCapture(event.pointerId);
@@ -210,7 +209,6 @@ function boot() {
     post({ type: 'pointer', phase: 'move', id: event.pointerId, x: p.x, y: p.y });
   });
   const endPointer = (event: PointerEvent) => {
-    if (event.type === 'pointerup') armAudio();
     const p = local(event.clientX, event.clientY);
     post({
       type: 'pointer',
