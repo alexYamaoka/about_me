@@ -496,10 +496,46 @@ body:has(.scrim.is-open) .mood {
 }
 
 .project {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-start;
   margin: 0 0 0.75rem;
   padding: 0.85rem 0.9rem 0.95rem;
   border: 1px solid rgba(224, 160, 106, 0.38);
   background: rgba(14, 10, 8, 0.42);
+}
+
+.project-shot {
+  flex: 0 0 15rem;
+  width: 15rem;
+  height: auto;
+  border: 1px solid rgba(224, 160, 106, 0.25);
+  background: rgba(14, 10, 8, 0.6);
+}
+
+.project-text {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.project-link-note {
+  color: var(--sand);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 640px) {
+  .project {
+    flex-direction: column;
+  }
+
+  .project-shot {
+    flex: none;
+    width: 100%;
+  }
 }
 
 .project h3 {
@@ -665,6 +701,7 @@ body:has(.scrim.is-open) .mood {
   .identity-nav-dot,
   .drawer-tab,
   .drawer-note,
+  .project-link-note,
   .pills li {
     color: CanvasText;
   }

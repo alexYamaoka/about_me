@@ -105,12 +105,35 @@ function fillAbout(panel: HTMLElement) {
   panel.append(stackLabel, pills, dog, links);
 }
 
+/** Give the project screenshots their URLs (once), so they load only after Projects is shown. */
+function loadShots(panel: HTMLElement) {
+  for (const shot of panel.querySelectorAll<HTMLImageElement>('img[data-srcset]')) {
+    shot.sizes = shot.dataset.sizes ?? '';
+    shot.srcset = shot.dataset.srcset ?? '';
+    shot.src = shot.dataset.src ?? '';
+    delete shot.dataset.srcset;
+  }
+}
+
 function fillProjects(panel: HTMLElement) {
   const note = el('p', 'drawer-note');
   note.textContent = projects.note;
   panel.append(note);
   for (const item of projects.items) {
     const card = el('article', 'project');
+    const shot = el('img', 'project-shot');
+    // Same lazy pattern as Alice's photo: only the one size the layout needs, on first view.
+    shot.loading = 'lazy';
+    shot.decoding = 'async';
+    shot.alt = item.image.alt;
+    shot.width = item.image.width;
+    shot.height = item.image.height;
+    // The Projects panel is display:none until shown, and Chrome fetches lazy images there
+    // right away. So the URLs wait in data-* until the panel is first shown (loadShots).
+    shot.dataset.sizes = '(max-width: 640px) calc(100vw - 3rem), 15rem';
+    shot.dataset.srcset = `${item.image.src480} 480w, ${item.image.src800} 800w`;
+    shot.dataset.src = item.image.src800;
+    const text = el('div', 'project-text');
     const title = el('h3');
     title.textContent = item.title;
     const summary = el('p');
@@ -123,7 +146,13 @@ function fillProjects(panel: HTMLElement) {
     }
     const links = el('div', 'project-links');
     for (const link of item.links) addLink(links, link);
-    card.append(title, summary, tags, links);
+    if (item.linkNote) {
+      const noteEl = el('span', 'project-link-note');
+      noteEl.textContent = item.linkNote;
+      links.append(noteEl);
+    }
+    text.append(title, summary, tags, links);
+    card.append(shot, text);
     panel.append(card);
   }
 }
@@ -259,6 +288,7 @@ export function mountDrawer(onOpen: (panel: PanelId) => void, onVisible?: (open:
     }
     aboutPanel.hidden = panel !== 'about';
     projectsPanel.hidden = panel !== 'projects';
+    if (panel === 'projects') loadShots(projectsPanel);
     dialog.setAttribute('aria-labelledby', `tab-${panel}`);
     for (const trigger of triggers) {
       trigger.setAttribute('aria-expanded', trigger.dataset.open === panel && current === panel ? 'true' : 'false');

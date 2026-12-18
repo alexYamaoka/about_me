@@ -1,9 +1,20 @@
 /**
  * Copy for the About and Projects drawer.
- * The About Me panel is real copy drawn from the résumé. Projects are still placeholders.
+ * The About Me panel is real copy drawn from the résumé. Projects come from the public
+ * GitHub repos (Alice Calendar is private, so it has no link).
  */
 import alicePhoto320 from './assets/alice-320.webp';
 import alicePhoto640 from './assets/alice-640.webp';
+import aliceCal480 from './assets/project-alice-calendar-480.webp';
+import aliceCal800 from './assets/project-alice-calendar-800.webp';
+import logstream480 from './assets/project-logstream-480.webp';
+import logstream800 from './assets/project-logstream-800.webp';
+import jpNews480 from './assets/project-jp-news-480.webp';
+import jpNews800 from './assets/project-jp-news-800.webp';
+import copilot480 from './assets/project-calendar-copilot-480.webp';
+import copilot800 from './assets/project-calendar-copilot-800.webp';
+import f1480 from './assets/project-f1-480.webp';
+import f1800 from './assets/project-f1-800.webp';
 
 export type PanelId = 'about' | 'projects';
 
@@ -60,35 +71,69 @@ export const about = {
   ] satisfies ContentLink[],
 };
 
+/** A project screenshot: two WebP widths, picked by srcset. width/height are the 800w size. */
+export type ProjectImage = { src480: string; src800: string; width: number; height: number; alt: string };
+
+export type Project = {
+  title: string;
+  summary: string;
+  tags: string[];
+  image: ProjectImage;
+  links: ContentLink[];
+  /** Shown where links would be, e.g. for a private repo. */
+  linkNote?: string;
+};
+
+const gh = (repo: string): ContentLink => ({ label: 'GitHub', href: `https://github.com/alexYamaoka/${repo}` });
+
 export const projects = {
-  note: 'Example projects — edit in src/content.ts',
-  items: [
+  note: "Things I've built outside work",
+  items: <Project[]>[
     {
-      title: 'Example Project 01',
-      summary: 'Placeholder description. Replace this card with a real project.',
-      tags: ['TypeScript', 'UI'],
-      links: [
-        { label: 'Code', href: 'https://example.com' },
-        { label: 'Live', href: 'https://example.com' },
-      ],
+      title: 'Alice Calendar',
+      summary:
+        'A private web app for browsing every photo of Alice by the day it was taken. It scores each shot with Apple Vision (is she in frame, are her eyes visible, is it sharp), picks the best of each day, and turns them into timelapse videos.',
+      tags: ['Python', 'FastAPI', 'React', 'TypeScript', 'Swift', 'Apple Vision', 'ffmpeg'],
+      image: { src480: aliceCal480, src800: aliceCal800, width: 800, height: 552,
+        alt: 'Alice Calendar month view for August 2026: each day shows a cover photo of Alice and a photo count' },
+      links: [],
+      linkNote: 'Private repo',
     },
     {
-      title: 'Example Project 02',
-      summary: 'Placeholder description. A second example card, with no real product behind it.',
-      tags: ['Node.js', 'API'],
-      links: [
-        { label: 'Code', href: 'https://example.com' },
-        { label: 'Live', href: 'https://example.com' },
-      ],
+      title: 'LogStream Pipeline',
+      summary:
+        'A local log pipeline built to learn Kafka. A Spring Boot service publishes log events, and a Python worker batches them into OpenSearch, with at-least-once delivery, a dead-letter queue and consumer-group scaling.',
+      tags: ['Java', 'Spring Boot', 'Kafka', 'Python', 'OpenSearch', 'Docker'],
+      image: { src480: logstream480, src800: logstream800, width: 800, height: 420,
+        alt: 'Architecture diagram: Java producer to Apache Kafka to Python consumer to OpenSearch, with a dead-letter queue' },
+      links: [gh('log_stream_pipeline')],
     },
     {
-      title: 'Example Project 03',
-      summary: 'Placeholder description. A third example card. Edit the list in src/content.ts.',
-      tags: ['Three.js', 'WebGL'],
-      links: [
-        { label: 'Code', href: 'https://example.com' },
-        { label: 'Live', href: 'https://example.com' },
-      ],
+      title: 'Japan News Sentiment Pipeline',
+      summary:
+        'Scrapes Yahoo! Japan News every 4 hours and analyzes 700+ articles and 300K+ reader comments: a Japanese BERT model for comment sentiment, NLLB and BART to translate and summarize articles, and a local LLM to sort them into 10 topics. A Streamlit dashboard shows sentiment by category.',
+      tags: ['Python', 'Selenium', 'MongoDB', 'Hugging Face', 'Ollama', 'Streamlit'],
+      image: { src480: jpNews480, src800: jpNews800, width: 800, height: 503,
+        alt: 'Pipeline diagram: Yahoo! Japan News scraper into MongoDB, NLP processing for sentiment, translation, summaries and topics, then a Streamlit dashboard' },
+      links: [gh('jp-news-user-sentiment-pipeline')],
+    },
+    {
+      title: 'Calendar Copilot',
+      summary:
+        'A calendar assistant that lives in Discord. Five n8n workflows send a morning briefing, check in when an event ends to ask if it got done, and add, move or delete events from plain-English messages, with Claude reading the intent and Google Sheets keeping state.',
+      tags: ['n8n', 'Claude API', 'Google Calendar', 'Google Sheets', 'Discord', 'Docker'],
+      image: { src480: copilot480, src800: copilot800, width: 800, height: 463,
+        alt: 'Architecture diagram: Discord talks to five n8n workflows, which use Claude, Google Calendar and Google Sheets' },
+      links: [gh('calendar_copilot_n8n')],
+    },
+    {
+      title: 'F1 Telemetry Dashboard',
+      summary:
+        'A Streamlit dashboard for Formula 1 race data from the FastF1 API: a live race replay on the track map, speed, throttle and gear traces synced across drivers, tire strategy, and lap-time analysis.',
+      tags: ['Python', 'Streamlit', 'Pandas', 'Plotly', 'FastF1'],
+      image: { src480: f1480, src800: f1800, width: 800, height: 410,
+        alt: 'Live race replay of the 2024 Australian Grand Prix: drivers on the track map with a live standings tower' },
+      links: [gh('formula1_telemetry'), { label: 'Demo video', href: 'https://www.youtube.com/watch?v=cO7lA_vxitY' }],
     },
   ],
 };
