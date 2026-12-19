@@ -38,7 +38,7 @@ export const about = {
         { label: 'Making the team faster', text: 'regression automation and an AI pipeline that triages security findings.' },
       ],
     },
-    "Outside work I build things to learn how systems behave: a Kafka log-streaming pipeline and an NLP pipeline that reads 300K+ Yahoo! Japan news comments for sentiment. I'm also learning Go by working toward a Raft key-value store.",
+    "Outside work I build things to learn how systems behave: a photo backup, sync and catalog system that verifies every copy by hash, a Kafka log-streaming pipeline, and an NLP pipeline that reads 300K+ Yahoo! Japan news comments for sentiment. I'm also learning Go by working toward a Raft key-value store.",
     'I studied Software Engineering and Business Economics at UC Irvine.',
   ],
   interestsLabel: "What I'm interested in",
@@ -46,10 +46,10 @@ export const about = {
   stackLabel: 'What I work with',
   stack: [
     { label: 'Languages', items: ['Java', 'Python', 'JavaScript', 'SQL'] },
-    { label: 'Frameworks', items: ['Spring Boot', 'Spring', 'Vue.js', 'Cucumber (BDD)'] },
+    { label: 'Frameworks', items: ['Spring Boot', 'Spring', 'FastAPI', 'Vue.js', 'Cucumber (BDD)'] },
     { label: 'Build tools', items: ['Maven', 'Gradle', 'Ant'] },
     { label: 'Cloud & DevOps', items: ['AWS', 'AWS AI-DLC', 'Kubernetes (EKS)', 'Istio', 'Docker', 'Jenkins', 'Dynatrace', 'Splunk'] },
-    { label: 'Data & streaming', items: ['PostgreSQL', 'Oracle', 'DB2', 'MongoDB', 'Kafka', 'OpenSearch'] },
+    { label: 'Data & streaming', items: ['PostgreSQL', 'Oracle', 'DB2', 'MongoDB', 'SQLite', 'Kafka', 'OpenSearch'] },
     { label: 'ML & NLP', items: ['Hugging Face Transformers', 'BERT', 'Ollama'] },
   ],
   dog: {
