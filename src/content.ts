@@ -38,11 +38,11 @@ export const about = {
         { label: 'Making the team faster', text: 'regression automation and an AI pipeline that triages security findings.' },
       ],
     },
-    "Outside work I build things to learn how systems behave: a Kafka log-streaming pipeline, an NLP pipeline that reads 300K+ Yahoo! Japan news comments for sentiment, and a Raft key-value store in Go that I'm writing now.",
+    "Outside work I build things to learn how systems behave: a Kafka log-streaming pipeline and an NLP pipeline that reads 300K+ Yahoo! Japan news comments for sentiment. I'm also learning Go by working toward a Raft key-value store.",
     'I studied Software Engineering and Business Economics at UC Irvine.',
   ],
   interestsLabel: "What I'm interested in",
-  interests: ['Fintech', 'Data infrastructure', 'Infrastructure and platform engineering'],
+  interests: ['Fintech', 'Data infrastructure', 'Storage and data protection', 'Infrastructure and platform engineering'],
   stackLabel: 'What I work with',
   stack: [
     { label: 'Languages', items: ['Java', 'Python', 'JavaScript', 'SQL'] },
@@ -94,7 +94,7 @@ export const projects = {
     {
       title: 'Alice Calendar',
       summary:
-        'A private web app for browsing 4,200+ photos of my dog, Alice, by the day they were taken. It copies each photo from the camera card to two drives, verifies every copy by hash, and only says the card is safe to erase after a full check. It then scores each shot with Apple Vision (is she in frame, are her eyes visible, is it sharp), picks the best of each day, and turns them into timelapse videos.',
+        'A photo backup and catalog system for 4,200+ photos of my dog, Alice. It copies each photo from the camera card to two drives, verifies every copy with SHA-256, and picks up safely if interrupted. A card is only cleared for erasing after a full check. An incremental pipeline then indexes photos by date in SQLite and scores them with Apple Vision, and you can still browse the calendar with the photo drive unplugged.',
       tags: ['Python', 'FastAPI', 'SQLite', 'React', 'TypeScript', 'Swift', 'Apple Vision', 'ffmpeg'],
       image: { src480: aliceCal480, src800: aliceCal800, width: 800, height: 552,
         alt: 'Alice Calendar month view for August 2026: each day shows a cover photo of Alice and a photo count' },
