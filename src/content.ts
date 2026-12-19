@@ -85,6 +85,8 @@ export type Project = {
 };
 
 const gh = (repo: string): ContentLink => ({ label: 'GitHub', href: `https://github.com/alexYamaoka/${repo}` });
+/** A public repo that holds only a README and images; the code is private. */
+const writeUp = (repo: string): ContentLink => ({ ...gh(repo), label: 'Write-up (code private)' });
 
 export const projects = {
   note: "Things I've built outside work",
@@ -92,8 +94,8 @@ export const projects = {
     {
       title: 'Alice Calendar',
       summary:
-        'A private web app for browsing every photo of Alice by the day it was taken. It scores each shot with Apple Vision (is she in frame, are her eyes visible, is it sharp), picks the best of each day, and turns them into timelapse videos.',
-      tags: ['Python', 'FastAPI', 'React', 'TypeScript', 'Swift', 'Apple Vision', 'ffmpeg'],
+        'A private web app for browsing 4,200+ photos of my dog, Alice, by the day they were taken. It copies each photo from the camera card to two drives, verifies every copy by hash, and only says the card is safe to erase after a full check. It then scores each shot with Apple Vision (is she in frame, are her eyes visible, is it sharp), picks the best of each day, and turns them into timelapse videos.',
+      tags: ['Python', 'FastAPI', 'SQLite', 'React', 'TypeScript', 'Swift', 'Apple Vision', 'ffmpeg'],
       image: { src480: aliceCal480, src800: aliceCal800, width: 800, height: 552,
         alt: 'Alice Calendar month view for August 2026: each day shows a cover photo of Alice and a photo count' },
       links: [],
@@ -115,7 +117,7 @@ export const projects = {
       tags: ['Python', 'Selenium', 'MongoDB', 'Hugging Face', 'Ollama', 'Streamlit'],
       image: { src480: jpNews480, src800: jpNews800, width: 800, height: 503,
         alt: 'Pipeline diagram: Yahoo! Japan News scraper into MongoDB, NLP processing for sentiment, translation, summaries and topics, then a Streamlit dashboard' },
-      links: [gh('jp-news-user-sentiment-pipeline')],
+      links: [writeUp('jp-news-user-sentiment-pipeline')],
     },
     {
       title: 'Calendar Copilot',
@@ -124,7 +126,7 @@ export const projects = {
       tags: ['n8n', 'Claude API', 'Google Calendar', 'Google Sheets', 'Discord', 'Docker'],
       image: { src480: copilot480, src800: copilot800, width: 800, height: 463,
         alt: 'Architecture diagram: Discord talks to five n8n workflows, which use Claude, Google Calendar and Google Sheets' },
-      links: [gh('calendar_copilot_n8n')],
+      links: [writeUp('calendar_copilot_n8n')],
     },
     {
       title: 'F1 Telemetry Dashboard',
@@ -133,7 +135,7 @@ export const projects = {
       tags: ['Python', 'Streamlit', 'Pandas', 'Plotly', 'FastF1'],
       image: { src480: f1480, src800: f1800, width: 800, height: 410,
         alt: 'Live race replay of the 2024 Australian Grand Prix: drivers on the track map with a live standings tower' },
-      links: [gh('formula1_telemetry')],
+      links: [writeUp('formula1_telemetry')],
     },
   ],
 };
