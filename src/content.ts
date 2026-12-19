@@ -38,7 +38,7 @@ export const about = {
         { label: 'Making the team faster', text: 'regression automation and an AI pipeline that triages security findings.' },
       ],
     },
-    "Outside work I build things to learn how systems behave: a Kafka log-streaming pipeline and an NLP pipeline that reads 300K+ Yahoo! Japan news comments for sentiment. I'm also learning Go by working toward a Raft key-value store.",
+    "Outside work I build things to learn how systems behave: a photo backup, sync and catalog system that verifies every copy by hash, a Kafka log-streaming pipeline, and an NLP pipeline that reads 300K+ Yahoo! Japan news comments for sentiment. I'm also learning Go by working toward a Raft key-value store.",
     'I studied Software Engineering and Business Economics at UC Irvine.',
   ],
   interestsLabel: "What I'm interested in",
