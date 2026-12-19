@@ -33,7 +33,7 @@ export const about = {
     {
       intro: "I like backend work where reliability matters, and Java and Spring Boot are where I'm most at home. My work falls into three parts:",
       list: [
-        { label: 'Building', text: 'new features and services, and migrating live systems to new infrastructure.' },
+        { label: 'Building', text: 'new features and services, modernizing legacy services, and migrating live systems to new infrastructure.' },
         { label: 'Keeping it running', text: 'production support with Dynatrace and Splunk, from triaging alerts to fixing incidents.' },
         { label: 'Making the team faster', text: 'regression automation and an AI pipeline that triages security findings.' },
       ],
