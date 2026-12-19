@@ -30,7 +30,7 @@ const CODE: Tok[][] = [
   [{ s: '}', k: 'p' }],
   [],
   [{ s: 'export ', k: 'k' }, { s: 'function ', k: 'k' }, { s: 'page', k: 'f' }, { s: '(route: ', k: 'p' }, { s: 'Route', k: 't' }, { s: ') {', k: 'p' }],
-  [{ s: '  const ', k: 'k' }, { s: 'who', k: 'p' }, { s: ' = ', k: 'p' }, { s: 'greet', k: 'f' }, { s: '(', k: 'p' }, { s: '"Ryota Yamaoka"', k: 's' }, { s: ');', k: 'p' }],
+  [{ s: '  const ', k: 'k' }, { s: 'who', k: 'p' }, { s: ' = ', k: 'p' }, { s: 'greet', k: 'f' }, { s: '(', k: 'p' }, { s: '"Alex Yamaoka"', k: 's' }, { s: ');', k: 'p' }],
   [{ s: '  if ', k: 'k' }, { s: '(route === ', k: 'p' }, { s: '"home"', k: 's' }, { s: ')', k: 'p' }, { s: ' {', k: 'p' }],
   [{ s: '    return ', k: 'k' }, { s: 'hero', k: 'f' }, { s: '(who, ', k: 'p' }, { s: '"Software Engineer"', k: 's' }, { s: ');', k: 'p' }],
   [{ s: '  }', k: 'p' }],
