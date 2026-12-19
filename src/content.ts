@@ -46,10 +46,10 @@ export const about = {
   stackLabel: 'What I work with',
   stack: [
     { label: 'Languages', items: ['Java', 'Python', 'JavaScript', 'SQL'] },
-    { label: 'Frameworks', items: ['Spring Boot', 'Spring', 'Vue.js', 'Cucumber (BDD)'] },
+    { label: 'Frameworks', items: ['Spring Boot', 'Spring', 'FastAPI', 'Vue.js', 'Cucumber (BDD)'] },
     { label: 'Build tools', items: ['Maven', 'Gradle', 'Ant'] },
     { label: 'Cloud & DevOps', items: ['AWS', 'AWS AI-DLC', 'Kubernetes (EKS)', 'Istio', 'Docker', 'Jenkins', 'Dynatrace', 'Splunk'] },
-    { label: 'Data & streaming', items: ['PostgreSQL', 'Oracle', 'DB2', 'MongoDB', 'Kafka', 'OpenSearch'] },
+    { label: 'Data & streaming', items: ['PostgreSQL', 'Oracle', 'DB2', 'MongoDB', 'SQLite', 'Kafka', 'OpenSearch'] },
     { label: 'ML & NLP', items: ['Hugging Face Transformers', 'BERT', 'Ollama'] },
   ],
   dog: {
