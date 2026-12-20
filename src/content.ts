@@ -1,7 +1,7 @@
 /**
  * Copy for the About and Projects drawer.
  * The About Me panel is real copy drawn from the résumé. Projects come from the public
- * GitHub repos (Alice Calendar is private, so it has no link).
+ * GitHub repos; where the code is private, the link goes to a public write-up.
  */
 import alicePhoto320 from './assets/alice-320.webp';
 import alicePhoto640 from './assets/alice-640.webp';
@@ -98,8 +98,7 @@ export const projects = {
       tags: ['Python', 'FastAPI', 'SQLite', 'React', 'TypeScript', 'Swift', 'Apple Vision', 'ffmpeg'],
       image: { src480: aliceCal480, src800: aliceCal800, width: 800, height: 552,
         alt: 'Alice Calendar month view for August 2026: each day shows a cover photo of Alice and a photo count' },
-      links: [],
-      linkNote: 'Private repo',
+      links: [writeUp('photo-backup-sync-catalog')],
     },
     {
       title: 'LogStream Pipeline',
