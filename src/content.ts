@@ -94,7 +94,7 @@ export const projects = {
     {
       title: 'Alice Calendar',
       summary:
-        'A photo backup and catalog system for 4,200+ photos of my dog, Alice. It copies each photo from the camera card to two drives, verifies every copy with SHA-256, and picks up safely if interrupted. A card is only cleared for erasing after a full check. An incremental pipeline then indexes photos by date in SQLite and scores them with Apple Vision, and you can still browse the calendar with the photo drive unplugged.',
+        "A photo backup and catalog system for 4,200+ photos of my dog, Alice. It copies each photo from my camera's SD card to two drives, verifies every copy with SHA-256, and picks up safely if interrupted. The SD card is only marked safe to erase after a full check. An incremental pipeline then indexes photos by date in SQLite and scores them with Apple Vision, and you can still browse the calendar with the photo drive unplugged.",
       tags: ['Python', 'FastAPI', 'SQLite', 'React', 'TypeScript', 'Swift', 'Apple Vision', 'ffmpeg'],
       image: { src480: aliceCal480, src800: aliceCal800, width: 800, height: 552,
         alt: 'Alice Calendar month view for August 2026: each day shows a cover photo of Alice and a photo count' },
