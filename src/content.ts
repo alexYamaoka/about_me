@@ -107,7 +107,7 @@ export const projects = {
       tags: ['Java', 'Spring Boot', 'Kafka', 'Python', 'OpenSearch', 'Docker'],
       image: { src480: logstream480, src800: logstream800, width: 800, height: 420,
         alt: 'Architecture diagram: Java producer to Apache Kafka to Python consumer to OpenSearch, with a dead-letter queue' },
-      links: [gh('log_stream_pipeline')],
+      links: [{ ...gh('log_stream_pipeline'), label: 'Write-up (GitHub)' }],
     },
     {
       title: 'Japan News Sentiment Pipeline',
