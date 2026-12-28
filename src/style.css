@@ -572,6 +572,17 @@ body:has(.scrim.is-open) .mood {
   cursor: pointer;
 }
 
+.mood-left:not([hidden]) {
+  display: inline-block;
+  min-width: 2ch;
+  margin-left: 0.5em;
+  color: var(--sand);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  text-align: right;
+  text-transform: none;
+}
+
 .mood:focus-visible {
   outline: 2px solid var(--sand);
   outline-offset: 3px;

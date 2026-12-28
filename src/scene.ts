@@ -749,6 +749,8 @@ export async function start(opts: {
   onHover: (id: string | null, label: string) => void;
   onSelect: (id: string) => void;
   onMood: (name: MoodName) => void;
+  /** Whole seconds until the next light, or null while the light is held. Called only when it changes. */
+  onMoodLeft: (seconds: number | null) => void;
 }): Promise<SceneHandle> {
   const roomUrl = new URL('./assets/room-fg.webp', import.meta.url).href;
   const cityUrl = new URL('./assets/window-bg.webp', import.meta.url).href;
@@ -1192,6 +1194,7 @@ export async function start(opts: {
   let tuned = false;
   let shown: MoodName = moodName;
   let moodHoldStart = performance.now();
+  let moodLeft: number | null = null;
   let hoverId: HotId | null = null;
   let wag = 0;
   let wagPhase = 0;
@@ -1478,6 +1481,7 @@ export async function start(opts: {
     if (!opts.pinned && !reduced && performance.now() - moodHoldStart >= MOOD_HOLD_MS) {
       applyMood(nextMood(shown));
     }
+    noteMoodLeft();
     blendMood(Math.max(dt, 0.016), reduced || (!animate && elapsed === 0));
     blendLamp(Math.max(dt, 0.016), reduced || (!animate && elapsed === 0));
     if (!still && !drawerOpen) stirSparks(Math.max(dt, 0.016));
@@ -1600,6 +1604,14 @@ export async function start(opts: {
     if (hot.id === 'sheltie') pet(1);
     screens.select(hot.id);
     opts.onSelect(hot.id);
+  }
+
+  function noteMoodLeft() {
+    const cycling = !opts.pinned && !reduced;
+    const left = cycling ? Math.max(1, Math.ceil((MOOD_HOLD_MS - (performance.now() - moodHoldStart)) / 1000)) : null;
+    if (left === moodLeft) return;
+    moodLeft = left;
+    opts.onMoodLeft(left);
   }
 
   function applyMood(name: MoodName) {

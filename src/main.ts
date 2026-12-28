@@ -27,6 +27,8 @@ const drawer = mountDrawer(
 
 const canvas = document.querySelector<HTMLCanvasElement>('#view');
 const moodButton = document.querySelector<HTMLButtonElement>('#mood');
+const moodNameText = document.getElementById('mood-name');
+const moodLeftText = document.getElementById('mood-left');
 
 function supportsWebGL(): boolean {
   try {
@@ -121,8 +123,15 @@ function showHover(id: string | null, text: string) {
 function paintMood(name: MoodName) {
   mood = name;
   if (!moodButton) return;
-  moodButton.textContent = MOOD_LABEL[name];
+  if (moodNameText) moodNameText.textContent = MOOD_LABEL[name];
   moodButton.setAttribute('aria-label', `${MOOD_LABEL[name]} light. Activate to change the mood.`);
+}
+
+/** The countdown beside the mood name. It hides while one light is held. */
+function paintMoodLeft(seconds: number | null) {
+  if (!moodLeftText) return;
+  moodLeftText.hidden = seconds === null;
+  moodLeftText.textContent = seconds === null ? '' : `${seconds}s`;
 }
 
 function boot() {
@@ -147,13 +156,14 @@ function boot() {
     showStatic();
   };
   worker.onerror = () => fail();
-  worker.onmessage = (event: MessageEvent<{ type: string; id?: string | null; label?: string; name?: MoodName }>) => {
+  worker.onmessage = (event: MessageEvent<{ type: string; id?: string | null; label?: string; name?: MoodName; seconds?: number | null }>) => {
     const data = event.data;
     if (data.type === 'ready') markReady();
     else if (data.type === 'fail') fail();
     else if (data.type === 'select' && data.id) onSelect(data.id);
     else if (data.type === 'hover') showHover(data.id ?? null, data.label ?? '');
     else if (data.type === 'mood' && data.name) paintMood(data.name);
+    else if (data.type === 'moodLeft') paintMoodLeft(data.seconds ?? null);
   };
 
   const rectOf = () => canvas.getBoundingClientRect();
