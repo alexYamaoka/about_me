@@ -14,6 +14,9 @@ export function parseMood(value: string | null): MoodName | null {
   return null;
 }
 
+/** How long each light holds before the next one, counted from the start of its crossfade. */
+export const MOOD_HOLD_MS = 5000;
+
 const CYCLE: MoodName[] = ['rainy', 'sunny', 'sunset', 'night'];
 
 export function nextMood(name: MoodName): MoodName {
