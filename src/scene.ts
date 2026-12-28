@@ -24,7 +24,7 @@ import {
 import coordsJson from './assets/coords.json';
 import faceJson from './assets/face-coords.json';
 import tailJson from './assets/tail-coords.json';
-import { MOODS, nextMood, type MoodName } from './moods';
+import { MOODS, MOOD_HOLD_MS, nextMood, type MoodName } from './moods';
 import { createScreens, type DeskId } from './screens';
 
 type UV = [number, number];
@@ -1475,7 +1475,7 @@ export async function start(opts: {
     }
     syncFace(elapsed, still);
     screens.tick(elapsed, still);
-    if (!opts.pinned && !reduced && performance.now() - moodHoldStart >= 10000) {
+    if (!opts.pinned && !reduced && performance.now() - moodHoldStart >= MOOD_HOLD_MS) {
       applyMood(nextMood(shown));
     }
     blendMood(Math.max(dt, 0.016), reduced || (!animate && elapsed === 0));
