@@ -59,6 +59,7 @@ self.onmessage = (event: MessageEvent<Init | Input>) => {
       onHover: (id, label) => self.postMessage({ type: 'hover', id, label }),
       onSelect: (id) => self.postMessage({ type: 'select', id }),
       onMood: (name) => self.postMessage({ type: 'mood', name }),
+      onMoodLeft: (seconds) => self.postMessage({ type: 'moodLeft', seconds }),
     })
       .then((next) => {
         handle = next;
